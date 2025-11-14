@@ -1,83 +1,93 @@
-Dashboard de Pedidos
-Descrição do Projeto
-Este projeto é um dashboard interativo desenvolvido em HTML, CSS e JavaScript para visualização e filtragem de pedidos. A aplicação permite acompanhar o status dos pedidos de forma organizada e intuitiva.
+# 📊 Dashboard de Pedidos
 
-Funcionalidades
-🎯 Filtros Avançados
-Filial: Filtre os pedidos por unidade/filial específica
+![Dashboard Preview](preview.png)
 
-Projeto: Selecione projetos específicos para visualização
+Um dashboard interativo e responsivo para gerenciamento e acompanhamento de pedidos, desenvolvido com tecnologias web modernas.
 
-Período: Defina um range de datas para análise temporal
+## 🚀 Funcionalidades
 
-📊 Visualização em Cards
-Cada pedido é exibido em um card organizado por colunas de status, contendo:
+### 🔍 Filtros Avançados
+- **🏢 Filial** - Filtre pedidos por unidade específica
+- **📋 Projeto** - Selecione projetos individuais
+- **📅 Período** - Defina range de datas personalizado
 
-Filial - Unidade de origem do pedido
+### 🎴 Visualização em Cards
+Cada pedido é representado em cards informativos contendo:
 
-Número do Pedido - Identificador único
+| Campo | Descrição |
+|-------|-----------|
+| **🏢 Filial** | Unidade de origem |
+| **🔢 Nº Pedido** | Identificador único |
+| **👤 Cliente** | Nome do solicitante |
+| **📦 Previsão de Entrega** | Data estimada |
+| **📋 Projeto** | Projeto associado |
+| **📅 Data do Pedido** | Data de criação |
 
-Cliente - Nome do cliente solicitante
+### 📊 Colunas de Status
+Organização visual por status atual:
+- ✅ **Concluído**
+- ⚙️ **Em Andamento** 
+- 📋 **Pendente**
+- 🚚 **Em Entrega**
+- 📦 **Entregue**
 
-Previsão de Entrega - Data estimada para conclusão
+## 🛠 Tecnologias Utilizadas
 
-Projeto - Projeto associado ao pedido
+<div align="center">
 
-Data do Pedido - Data de criação do pedido
+| Frontend | Funcionalidades |
+|----------|----------------|
+| ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) | Estrutura semântica |
+| ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white) | Estilização moderna |
+| ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black) | Interatividade |
 
-📈 Colunas de Status
-Os pedidos são automaticamente organizados em colunas baseadas em seu status atual, permitindo uma visualização clara do fluxo de trabalho.
+</div>
 
-Tecnologias Utilizadas
-HTML5 - Estrutura semântica
-
-CSS3 - Estilização moderna e responsiva
-
-JavaScript - Interatividade e manipulação de dados
-
-Local Storage - Persistência de dados no navegador
-
-Como Utilizar
-Aplicar Filtros:
-
-Selecione a filial desejada
-
-Escolha o projeto específico
-
-Defina o período de análise
-
-Visualizar Pedidos:
-
-Os cards serão automaticamente organizados por status
-
-Cada card mostra todas as informações relevantes do pedido
-
-Navegação:
-
-Arraste cards entre colunas para atualizar status (se implementado)
-
-Clique em cards para ver detalhes completos
-
-Estrutura do Projeto
-text
+## 📁 Estrutura do Projeto
 dashboard-pedidos/
-├── index.html
-├── style.css
-├── script.js
-├── preview.png
-└── README.md
-Status Disponíveis
-📋 Pendente
+├── 📄 index.html # Estrutura principal
+├── 🎨 style.css # Estilos e design
+├── ⚡ script.js # Lógica e interatividade
+├── 📸 preview.png # Preview do projeto
+└── 📖 README.md # Documentação
 
-⚙️ Em Andamento
+text
 
-✅ Concluído
+## 🎯 Como Usar
 
-🚚 Em Entrega
+### 1. **Configurar Filtros**
 
-📦 Entregue
+// Exemplo de uso dos filtros
+Selecione: [Filial] [Projeto] [Período]
+2. Visualizar Pedidos
+Cards organizados automaticamente por status
 
-Este dashboard oferece uma solução completa para gestão e acompanhamento de pedidos, proporcionando uma visão geral rápida e eficiente do status de todos os projetos em andamento.
+Informações completas em cada card
 
-Preview do Projeto
-![Texto Alternativo](preview.png)
+Layout responsivo e intuitivo
+
+3. Interagir
+👆 Clique para detalhes
+
+🖱️ Arraste entre colunas (opcional)
+
+🔄 Atualização em tempo real
+
+🎨 Status Visuais
+Status	Ícone	Cor
+Pendente	📋	Laranja
+Em Andamento	⚙️	Azul
+Concluído	✅	Verde
+Em Entrega	🚚	Roxo
+Entregue	📦	Cinza
+
+📈 Benefícios
+✅ Visão geral rápida do status dos pedidos
+
+🔄 Atualização em tempo real
+
+📱 Design responsivo para todos os dispositivos
+
+🎯 Filtros precisos para análise específica
+
+📊 Organização visual intuitiva
