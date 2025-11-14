@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Pedidos - Kanban</title>
+    <link rel="shortcut icon" type="imagex/png" href="xkey-logo-100.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Modal -->
+    <div id="demo-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Aviso de Demonstração</div>
+            </div>
+            <div class="modal-body">
+                <p>Esta é uma tela de demonstração para visualização do sistema de controle de pedidos.</p>
+                <p>Todos os dados exibidos são ilustrativos e servem apenas para fins de teste e avaliação da interface.</p>
+                <p>As funcionalidades de arrastar e soltar, filtros e status são operacionais, mas nenhum dado real está sendo utilizado.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-close-modal" class="btn-modal btn-modal-primary">Entendi</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="xkey-02-100x400.png" alt="Logo da Empresa">
+            </div>
+            <div class="title">Controle de Pedidos</div>
+        </div>
+    </div>
+    
+    <div class="filters">
+        <div class="filter-group">
+            <label for="filial">Filial</label>
+            <select id="filial">
+                <option value="">Todas as filiais</option>
+                <option value="FIL-01">Filial 01</option>
+                <option value="FIL-02">Filial 02</option>
+                <option value="FIL-03">Filial 03</option>
+                <option value="FIL-04">Filial 04</option>
+            </select>
+        </div>
+        
+        <div class="filter-group">
+            <label for="projeto">Projeto</label>
+            <select id="projeto">
+                <option value="">Todos os projetos</option>
+                <option value="Expansão">Expansão</option>
+                <option value="Manutenção">Manutenção</option>
+                <option value="Renovação">Renovação</option>
+                <option value="Outros">Outros</option>
+            </select>
+        </div>
+        
+        <div class="filter-group">
+            <label for="data-inicio">Período de</label>
+            <input type="date" id="data-inicio">
+        </div>
+        
+        <div class="filter-group">
+            <label for="data-fim">Até</label>
+            <input type="date" id="data-fim">
+        </div>
+        
+        <div class="filter-group">
+            <label for="btn-limpar">&nbsp;</label>
+            <button class="btn btn-secondary" id="btn-limpar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                    <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+                </svg>
+                Limpar Filtros
+            </button>
+        </div>
+    </div>
+    
+    <div class="kanban-board" id="kanban-board">
+        <div class="kanban-column pedido" data-status="pedido">
+            <div class="column-header">
+                <div class="column-title">Pedido <span class="column-count" id="count-pedido">0</span></div>
+            </div>
+            <div class="kanban-cards" id="pedido-cards"></div>
+        </div>
+        
+        <div class="kanban-column faturado" data-status="faturado">
+            <div class="column-header">
+                <div class="column-title">Faturado <span class="column-count" id="count-faturado">0</span></div>
+            </div>
+            <div class="kanban-cards" id="faturado-cards"></div>
+        </div>
+        
+        <div class="kanban-column transito" data-status="transito">
+            <div class="column-header">
+                <div class="column-title">Em trânsito <span class="column-count" id="count-transito">0</span></div>
+            </div>
+            <div class="kanban-cards" id="transito-cards"></div>
+        </div>
+        
+        <div class="kanban-column entregue" data-status="entregue">
+            <div class="column-header">
+                <div class="column-title">Entregue <span class="column-count" id="count-entregue">0</span></div>
+            </div>
+            <div class="kanban-cards" id="entregue-cards"></div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>

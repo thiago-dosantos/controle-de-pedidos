@@ -1,0 +1,419 @@
+:root {
+    --color-pedido: #3498db;
+    --color-faturado: #f39c12;
+    --color-transito: #9b59b6;
+    --color-entregue: #2ecc71;
+    --color-btn: #516480;
+    --color-btn-hover: #375265;
+    --color-status-ok: #2ecc71;
+    --color-status-warning: #f39c12;
+    --color-status-danger: #e74c3c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    width: 200px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Estilos do Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+}
+
+.modal-body {
+    margin-bottom: 20px;
+    line-height: 1.5;
+    color: #555;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-modal {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-modal-primary {
+    background-color: var(--color-pedido);
+    color: white;
+}
+
+.btn-modal-primary:hover {
+    background-color: #2980b9;
+}
+
+/* Restante dos estilos... */
+.filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+}
+
+.filter-group label {
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #555;
+}
+
+.filter-group select,
+.filter-group input {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-secondary {
+    background-color: var(--color-btn);
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-btn-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-secondary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+}
+
+.kanban-board {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+.kanban-column {
+    flex: 1;
+    min-width: 280px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    transition: all 0.3s ease;
+}
+
+.kanban-column.drag-over {
+    background-color: #f8f9fa;
+    box-shadow: 0 0 0 2px var(--color-pedido);
+}
+
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.column-title {
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+}
+
+.column-count {
+    background-color: #eee;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-left: 8px;
+}
+
+.pedido .column-title {
+    color: var(--color-pedido);
+}
+
+.faturado .column-title {
+    color: var(--color-faturado);
+}
+
+.transito .column-title {
+    color: var(--color-transito);
+}
+
+.entregue .column-title {
+    color: var(--color-entregue);
+}
+
+.kanban-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-height: 100px;
+}
+
+.kanban-card {
+    background-color: #fff;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    border-top: 4px solid #ddd;
+    cursor: grab;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.kanban-card:active {
+    cursor: grabbing;
+    transform: rotate(2deg);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.kanban-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.kanban-card.dragging {
+    opacity: 0.5;
+    background-color: #f8f9fa;
+}
+
+.kanban-card.pedido {
+    border-top-color: var(--color-pedido);
+}
+
+.kanban-card.faturado {
+    border-top-color: var(--color-faturado);
+}
+
+.kanban-card.transito {
+    border-top-color: var(--color-transito);
+}
+
+.kanban-card.entregue {
+    border-top-color: var(--color-entregue);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.card-filial {
+    font-size: 12px;
+    font-weight: 600;
+    background-color: #eee;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.card-numero {
+    font-weight: 600;
+    font-size: 16px;
+    color: #333;
+}
+
+.card-cliente {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    color: #666;
+}
+
+.card-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-info-label {
+    font-weight: 500;
+}
+
+.card-status {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 500;
+}
+
+.status-pedido {
+    background-color: var(--color-pedido);
+}
+
+.status-faturado {
+    background-color: var(--color-faturado);
+}
+
+.status-transito {
+    background-color: var(--color-transito);
+}
+
+.status-entregue {
+    background-color: var(--color-entregue);
+}
+
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-left: 8px;
+}
+
+.status-ok {
+    background-color: var(--color-status-ok);
+}
+
+.status-warning {
+    background-color: var(--color-status-warning);
+}
+
+.status-danger {
+    background-color: var(--color-status-danger);
+}
+
+@media (max-width: 1200px) {
+    .kanban-board {
+        flex-direction: column;
+    }
+
+    .kanban-column {
+        width: 100%;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .logo {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        aspect-ratio: 4/1;
+    }
+}
